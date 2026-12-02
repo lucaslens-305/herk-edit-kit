@@ -1,0 +1,11 @@
+{
+  "gancho": "A Turnpike vai fechar por causa do G20 — veja como escapar",
+  "dicas": [
+    {"texto": "Fechamento de 70 milhas da Turnpike, segunda-feira 14 de dezembro", "destaque": "70 milhas"},
+    {"texto": "Sentido norte: da SR-836 em Miami até a Southern Blvd em Palm Beach", "destaque": "SR-836"},
+    {"texto": "Cerca de 4 horas fechada; às 21h o fechamento vira para o sentido sul, até 1h da manhã", "destaque": "21h às 1h"},
+    {"texto": "Use rotas alternativas — I-95 e US-441 vão lotar", "destaque": "rotas alternativas"}
+  ],
+  "pratica": "Se você dirige em Miami no dia 14, saia mais cedo ou fique em casa",
+  "cor_destaque": "#FF7A1A"
+}

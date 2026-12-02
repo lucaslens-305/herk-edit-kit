@@ -177,9 +177,11 @@ DEFAULT_PRACTICE_LABEL = "O QUE FAZER"
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"}
 VID_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi"}
 
-# números, preços, horários e porcentagens: "$7", "US$ 12", "4h", "10am", "30%"
+# números, preços, horários, porcentagens e códigos de via/evento, sempre inteiros:
+# "$7", "US$ 12", "4h", "10am", "30%", "I-95", "US-441", "SR-836", "G20"
 NUM_RE = re.compile(
-    r"(?:US\$\s?|\$\s?)?\d(?:[\d.,:h]*\d)?(?:\s?(?:%|h|am|pm|min|km|mi|°F|°C))?(?!\w)"
+    r"(?<![\w$])(?:US\$\s?|\$\s?)?(?:[A-Za-z]{1,3}-?)?\d(?:[\d.,:h]*\d)?"
+    r"(?:\s?(?:%|h|am|pm|min|km|mi|°F|°C))?(?!\w)"
 )
 HANDLE_RE = re.compile(r"@[\w.]+\w")
 
@@ -399,17 +401,28 @@ def to1x(img):
 
 
 def render_block(text, mask, fonts, px_max, px_min, max_lines, max_w, *,
-                 text_rgb, hi_rgb, box_rgba, padx, pady, gap, radius):
-    """Bloco de texto com uma caixa arredondada por linha. Devolve imagem em SS."""
+                 text_rgb, hi_rgb, box_rgba, padx, pady, gap, radius, one_line_min=None):
+    """Bloco de texto com uma caixa arredondada por linha. Devolve imagem em SS.
+
+    one_line_min: se definido, tenta primeiro caber em UMA linha reduzindo a fonte
+    até esse tamanho; só depois aceita quebrar (usado na palavra-chave).
+    """
     words = rich_words(text, mask)
     if not words:
         raise ReelError("Texto vazio no JSON.")
+    attempts = []
+    if one_line_min:
+        attempts.append((1, range(int(px_max), int(one_line_min) - 1, -2)))
+    attempts.append((max_lines, range(int(px_max), int(px_min) - 1, -2)))
     chosen = None
-    for px in range(int(px_max), int(px_min) - 1, -2):
-        f = fonts.get(px)
-        lines = wrap_balanced(words, f, (max_w - 2 * padx) * SS)
-        if lines and len(lines) <= max_lines:
-            chosen = (f, lines)
+    for limit, sizes in attempts:
+        for px in sizes:
+            f = fonts.get(px)
+            lines = wrap_balanced(words, f, (max_w - 2 * padx) * SS)
+            if lines and len(lines) <= limit:
+                chosen = (f, lines)
+                break
+        if chosen:
             break
     if chosen is None:
         raise ReelError(f'Texto longo demais para caber na tela: "{text}". '
@@ -761,7 +774,7 @@ def build_elements(scenes, style: Style, fonts: FontBank, tmp: Path, practice_la
                 chip_ss = render_block(kw_text, [False] * len(kw_text), fonts, 120, 64, 2,
                                        CONTENT_W, text_rgb=style.accent_text,
                                        hi_rgb=style.accent_text, box_rgba=style.accent + (255,),
-                                       padx=30, pady=18, gap=6, radius=18)
+                                       padx=30, pady=18, gap=6, radius=18, one_line_min=88)
             body = to1x(render_block(it["texto"], mask, fonts, 64, 44, 4, CONTENT_W, **block_kw))
             imgs = [tag] + ([to1x(chip_ss)] if chip_ss else []) + [body]
             gaps = [18, 24] if chip_ss else [20]
