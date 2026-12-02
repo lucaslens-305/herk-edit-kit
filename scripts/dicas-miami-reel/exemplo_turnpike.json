@@ -1,11 +1,71 @@
 {
-  "gancho": "A Turnpike vai fechar por causa do G20 — veja como escapar",
+  "gancho": {
+    "texto": "A Turnpike vai fechar por causa do G20 — veja como escapar",
+    "mapa": {
+      "base": "sul_da_florida",
+      "camadas": [
+        {"tipo": "via", "via": "turnpike", "de": "SR-836", "ate": "Southern Blvd", "estilo": "fechada", "inicio": 0.1, "duracao": 1.0},
+        {"tipo": "marcador", "lugar": "Doral", "rotulo": "G20 · Doral", "icone": "estrela", "inicio": 0.5},
+        {"tipo": "selo", "texto": "Fechada", "via": "turnpike", "de": "SR-836", "ate": "Southern Blvd", "posicao": 0.55, "dx": -170, "inicio": 1.1}
+      ]
+    }
+  },
   "dicas": [
-    {"texto": "Fechamento de 70 milhas da Turnpike, segunda-feira 14 de dezembro", "destaque": "70 milhas"},
-    {"texto": "Sentido norte: da SR-836 em Miami até a Southern Blvd em Palm Beach", "destaque": "SR-836"},
-    {"texto": "Cerca de 4 horas fechada; às 21h o fechamento vira para o sentido sul, até 1h da manhã", "destaque": "21h às 1h"},
-    {"texto": "Use rotas alternativas — I-95 e US-441 vão lotar", "destaque": "rotas alternativas"}
+    {
+      "texto": "Fechamento de 70 milhas da Turnpike, segunda-feira 14 de dezembro",
+      "destaque": "70 milhas",
+      "mostrar_destaque": false,
+      "painel": [
+        {"tipo": "contador", "valor": 70, "rotulo": "milhas"},
+        {"tipo": "calendario", "dia": 14, "mes": "dez", "semana": "segunda"}
+      ]
+    },
+    {
+      "texto": "Sentido norte: da SR-836 em Miami até a Southern Blvd em Palm Beach",
+      "destaque": "SR-836",
+      "mapa": {
+        "camadas": [
+          {"tipo": "marcador", "lugar": "SR-836", "rotulo": "SR-836 · Miami", "inicio": 0.15},
+          {"tipo": "via", "via": "turnpike", "de": "SR-836", "ate": "Southern Blvd", "estilo": "rota", "inicio": 0.45, "duracao": 1.7},
+          {"tipo": "marcador", "lugar": "Southern Blvd", "rotulo": "Southern Blvd", "lado": "esquerda", "inicio": 2.05},
+          {"tipo": "etiqueta", "texto": "70 mi", "via": "turnpike", "de": "SR-836", "ate": "Southern Blvd", "posicao": 0.5, "dx": -95, "inicio": 2.3}
+        ]
+      }
+    },
+    {
+      "texto": "Cerca de 4 horas fechada; às 21h o fechamento vira para o sentido sul, até 1h da manhã",
+      "destaque": "21h às 1h",
+      "painel": {
+        "tipo": "linha_do_tempo", "de": "17:00", "ate": "02:00",
+        "faixas": [
+          {"rotulo": "Norte", "sentido": "norte", "inicio": "17:00", "fim": "21:00", "aprox": true},
+          {"rotulo": "Sul", "sentido": "sul", "inicio": "21:00", "fim": "01:00"}
+        ]
+      }
+    },
+    {
+      "texto": "Use rotas alternativas — I-95 e US-441 vão lotar",
+      "destaque": "rotas alternativas",
+      "mapa": {
+        "camadas": [
+          {"tipo": "via", "via": "turnpike", "de": "SR-836", "ate": "Southern Blvd", "estilo": "bloqueada", "inicio": 0.1},
+          {"tipo": "via", "via": "i95", "de": "I-95 Miami", "ate": "I-95 West Palm", "estilo": "congestionada", "inicio": 0.5, "duracao": 1.2},
+          {"tipo": "via", "via": "us441", "de": "US-441 Miami", "ate": "US-441 Palm Beach", "estilo": "congestionada", "inicio": 0.8, "duracao": 1.2},
+          {"tipo": "escudo", "via": "i95", "inicio": 1.7},
+          {"tipo": "escudo", "via": "us441", "inicio": 1.9}
+        ]
+      }
+    }
   ],
-  "pratica": "Se você dirige em Miami no dia 14, saia mais cedo ou fique em casa",
+  "pratica": {
+    "texto": "Se você dirige em Miami no dia 14, saia mais cedo ou fique em casa",
+    "painel": {
+      "tipo": "icones",
+      "itens": [
+        {"icone": "relogio", "rotulo": "Saia cedo"},
+        {"icone": "casa", "rotulo": "Fique em casa"}
+      ]
+    }
+  },
   "cor_destaque": "#FF7A1A"
 }
