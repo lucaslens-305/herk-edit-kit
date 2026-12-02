@@ -33,7 +33,7 @@
       }
     },
     {
-      "texto": "Cerca de 4 horas fechada; às 21h o fechamento vira para o sentido sul, até 1h da manhã",
+      "texto": "Às 21h o fechamento vira para o sentido sul, até 1h da manhã",
       "destaque": "21h às 1h",
       "painel": {
         "tipo": "linha_do_tempo", "de": "17:00", "ate": "02:00",

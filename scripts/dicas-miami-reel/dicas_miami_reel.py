@@ -63,11 +63,12 @@ Flags
 Como montar o JSON de entrada (sempre UTF-8, acentos funcionam: ç, ã, é...)
 -----------------------------------------------------------------------------
   {
-    "gancho": "3 praias de Miami que quase ninguém conhece",
+    "gancho": "4 praias de Miami que quase ninguém conhece",
     "dicas": [
       {"texto": "Crandon Park: estacionamento $7 o dia todo", "destaque": "$7"},
       {"texto": "Bill Baggs: farol histórico e mar calmo", "destaque": "mar calmo"},
-      {"texto": "Haulover: única praia de nudismo da Flórida", "destaque": "Haulover",
+      {"texto": "Haulover: tem um trecho oficial de nudismo", "destaque": "Haulover"},
+      {"texto": "Oleta River: praia de rio, sem ondas e com caiaque", "destaque": "sem ondas",
        "duracao": 6}
     ],
     "pratica": "Salva esse reel para a sua próxima ida à praia",
